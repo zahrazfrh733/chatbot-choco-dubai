@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Chat AI</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+
+<body>
+
+<div class="page">
+  <div class="app-container chat-enter">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        💬<b>Obrolan</b>
+      </div>
+
+<button class="new-chat" id="newChatBtn">
+  + Obrolan Baru
+</button>
+
+      <div id="chatList" class="chat-list"></div>
+    </aside>
+
+    <!-- MAIN CHAT -->
+    <main class="chat-main">
+
+      <!-- TOP BAR -->
+      <div class="top-bar">
+        <button onclick="goAdminPersona()">Admin Persona</button>
+        <button onclick="goAdminUser()">Admin User</button>
+        <button onclick="logout()">Logout</button>
+      </div>
+
+      <h3 class="title">EnglishMate AI 💬</h3>
+
+      <!-- CHAT AREA -->
+      <div id="chat" class="chat-area"></div>
+
+      <!-- INPUT -->
+      <div class="chat-input">
+        <textarea
+          id="q"
+          rows="1"
+          placeholder="Tulis pertanyaan..."
+          autocomplete="off"
+        ></textarea>
+
+        <button onclick="send()">Kirim</button>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- 🔐 PROTEKSI LOGIN -->
+<script src="guard.js"></script>
+<script>
+  requireLogin();
+</script>
+
+<!-- 🔑 LOGIC UTAMA -->
+<script src="app.js"></script>
+
+</body>
+</html>

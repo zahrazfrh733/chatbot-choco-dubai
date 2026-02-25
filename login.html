@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+
+<body class="login-page">
+
+  <div class="login-frame">
+    <h2>Welcome Back 👋</h2>
+    <p class="sub">Login untuk melanjutkan</p>
+
+    <input
+      id="email"
+      type="email"
+      placeholder="Email"
+      autocomplete="off"
+    >
+
+    <input
+      id="password"
+      type="password"
+      placeholder="Password"
+      autocomplete="off"
+    >
+
+    <!-- 🔑 PENTING: ID INI DIPAKAI app.js -->
+    <button id="loginBtn" class="btn-main">
+      Login
+    </button>
+
+    <a href="register.html" class="link">
+      Belum punya akun? Daftar
+    </a>
+  </div>
+
+  <!-- ❌ JANGAN LOAD guard.js DI LOGIN -->
+  <!-- ❌ JANGAN ADA SCRIPT LAIN -->
+  <script src="app.js"></script>
+
+</body>
+</html>

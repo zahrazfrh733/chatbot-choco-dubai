@@ -1,0 +1,1218 @@
+* { box-sizing: border-box; font-family: "Segoe UI", Arial, sans-serif; }
+
+body { margin: 0; background: #fdecef; }
+
+.center {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.card {
+  background: white;
+  border-radius: 24px;
+  padding: 24px;
+  width: 600px;
+  max-width: 95%;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* HOME */
+.home-card { max-width: 760px; width: 100%; text-align: center; }
+.home-top h2 { margin: 8px 0; color: #4c1d95; }
+.home-top p { margin: 0 0 18px; color: #6b7280; font-size: 14px; }
+.home-icon { font-size: 32px; }
+
+.home-hero h1 { font-size: 30px; line-height: 1.25; margin: 10px 0; }
+.home-hero h1 span { color: #ec4899; }
+.home-hero p { color: #374151; font-size: 14px; margin: 12px 0 18px; }
+
+.home-btn { display: inline-block; text-decoration: none; text-align: center; }
+
+.home-features { display: flex; gap: 12px; margin-top: 22px; }
+.feature { flex: 1; padding: 14px; border-radius: 18px; font-size: 13px; }
+.feature.pink { background: #ffe4ec; }
+.feature.purple { background: #ede9fe; }
+.feature.coral { background: #fff1f2; }
+
+@media (max-width: 720px) {
+  .home-features { flex-direction: column; }
+}
+
+/* LOGIN */
+.login-card { width: 420px; }
+.login-title { text-align: center; color: #4c1d95; margin: 0 0 16px; }
+
+.login-card input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 999px;
+  border: none;
+  background: #eaf2ff;
+  margin-bottom: 14px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.btn-main {
+  width: 100%;
+  padding: 14px;
+  border-radius: 999px;
+  border: none;
+  background: #ec4899;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-main:hover { opacity: 0.9; }
+
+.link {
+  display: block;
+  text-align: center;
+  margin-top: 12px;
+  color: #ec4899;
+  text-decoration: none;
+}
+
+/* CHAT */
+.top-bar { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+
+.top-bar button {
+  flex: 1;
+  padding: 8px;
+  border-radius: 999px;
+  border: 2px solid #ec4899;
+  background: transparent;
+  color: #ec4899;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.top-bar button:hover { background: #ec4899; color: white; }
+
+.title { text-align: center; color: #4c1d95; margin: 10px 0; }
+
+.chat-area {
+  height: 380px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px;
+  background: #fff0f6;
+  border-radius: 16px;
+}
+
+
+
+.bubble.user { align-self: flex-end; background: #ec4899; color: white; }
+.bubble.ai { align-self: flex-start; background: #eaf2ff; }
+
+.chat-input { display: flex; gap: 10px; margin-top: 12px; }
+
+.chat-input input {
+  flex: 1;
+  padding: 14px;
+  border-radius: 999px;
+  border: none;
+  background: #eaf2ff;
+}
+
+.chat-input button {
+  padding: 14px 22px;
+  border-radius: 999px;
+  border: none;
+  background: #ec4899;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.chat-input button:hover { opacity: 0.9; }
+
+.btn-soft{
+  display:inline-block;
+  padding:10px 14px;
+  border-radius:999px;
+  border:2px solid #ec4899;
+  color:#ec4899;
+  text-decoration:none;
+  font-weight:bold;
+}
+.btn-soft:hover{ background:#ec4899; color:white; }
+
+/* ===== BEAUTIFY UPGRADE ===== */
+
+/* Background gradient halus */
+body {
+  background: radial-gradient(
+    circle at top,
+    #fff5f9 0%,
+    #fdecef 45%,
+    #fbe7ee 100%
+  );
+}
+
+/* Card lebih floating */
+.card {
+  box-shadow:
+    0 20px 40px rgba(236, 72, 153, 0.15),
+    0 8px 20px rgba(0,0,0,0.06);
+  animation: floatIn 0.6s ease;
+}
+
+@keyframes floatIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Icon atas */
+.home-icon {
+  font-size: 40px;
+  margin-bottom: 6px;
+  animation: bloom 1.2s ease infinite alternate;
+}
+
+@keyframes bloom {
+  from { transform: scale(1); }
+  to { transform: scale(1.05); }
+}
+
+/* Judul lebih elegan */
+.home-top h2 {
+  letter-spacing: 0.5px;
+}
+
+.home-hero h1 {
+  font-weight: 700;
+}
+
+/* Tombol utama jadi WOW */
+.btn-main {
+  background: linear-gradient(135deg, #ec4899, #f472b6);
+  box-shadow: 0 8px 20px rgba(236,72,153,0.35);
+  transition: all 0.25s ease;
+}
+
+.btn-main:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 28px rgba(236,72,153,0.45);
+}
+
+/* Feature cards lebih modern */
+.feature {
+  transition: all 0.25s ease;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.06);
+}
+
+.feature:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 26px rgba(0,0,0,0.12);
+}
+
+/* Warna feature lebih soft */
+.feature.pink {
+  background: linear-gradient(135deg, #ffe4ec, #ffd6e5);
+}
+
+.feature.purple {
+  background: linear-gradient(135deg, #ede9fe, #ddd6fe);
+}
+
+.feature.coral {
+  background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+}
+/* Text jadi lebih lembut */
+p {
+  line-height: 1.6;
+}
+
+/* Smooth font rendering */
+body {
+  -webkit-font-smoothing: antialiased;
+}
+/* ===== HERO INTRO ANIMATION ===== */
+
+.intro {
+  animation: cardIn 0.8s ease;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Fade + slide up */
+.fade-up {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: fadeUp 0.6s ease forwards;
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Delay utilities */
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.35s; }
+.delay-4 { animation-delay: 0.5s; }
+.delay-5 { animation-delay: 0.7s; }
+.delay-6 { animation-delay: 0.9s; }
+.delay-7 { animation-delay: 1.05s; }
+.delay-8 { animation-delay: 1.2s; }
+
+/* Icon pop */
+.pop {
+  animation: popIn 0.6s ease;
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  80% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* Tombol pulse (subtle) */
+.pulse {
+  animation: pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(236,72,153,0.45);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(236,72,153,0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(236,72,153,0);
+  }
+}
+/* ===== FLOATING ICONS ===== */
+
+.floating-icons {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.float {
+  position: absolute;
+  font-size: 22px;
+  opacity: 0.35;
+  animation: floatUp linear infinite;
+}
+
+/* Posisi + kecepatan beda-beda */
+.i1 { left: 8%;  animation-duration: 18s; animation-delay: 0s; }
+.i2 { left: 18%; animation-duration: 22s; animation-delay: 2s; }
+.i3 { left: 30%; animation-duration: 16s; animation-delay: 4s; }
+.i4 { left: 42%; animation-duration: 26s; animation-delay: 1s; }
+.i5 { left: 55%; animation-duration: 20s; animation-delay: 3s; }
+.i6 { left: 65%; animation-duration: 24s; animation-delay: 5s; }
+.i7 { left: 78%; animation-duration: 19s; animation-delay: 2s; }
+.i8 { left: 90%; animation-duration: 28s; animation-delay: 6s; }
+
+@keyframes floatUp {
+  from {
+    bottom: -10%;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    bottom: 110%;
+    transform: translateX(-40px) scale(1.3);
+  }
+}
+
+/* Pastikan card di atas icon */
+.card {
+  position: relative;
+  z-index: 2;
+}
+/* ===== ADMIN PERSONA ===== */
+
+.admin-card {
+  width: 720px;
+  max-width: 90%;
+  text-align: left;
+}
+.admin-card {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(white, white) padding-box,
+    linear-gradient(135deg, #ec4899, #a855f7) border-box;
+}
+.admin-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.admin-icon {
+  font-size: 36px;
+  margin-bottom: 6px;
+}
+
+.admin-header h2 {
+  color: #4c1d95;
+  margin: 6px 0;
+}
+
+.admin-header p {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* Form */
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4c1d95;
+  margin-bottom: 6px;
+}
+
+.form-group span {
+  font-weight: normal;
+  color: #ec4899;
+}
+
+textarea,
+select,
+input[type="number"] {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: none;
+  background: #f3f4f6;
+  font-size: 14px;
+}
+
+textarea {
+  resize: none;
+  height: 90px;
+}
+
+/* Range slider */
+input[type="range"] {
+  width: 100%;
+  accent-color: #ec4899;
+}
+
+/* Button */
+.admin-btn {
+  margin-top: 10px;
+}
+
+/* Back link */
+.back-link {
+  display: block;
+  margin-top: 14px;
+  text-align: center;
+  color: #ec4899;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+/* Fade */
+.fade-in {
+  animation: fadeInAdmin 0.6s ease;
+}
+
+@keyframes fadeInAdmin {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* ===== CHAT LAYOUT GEMINI STYLE ===== */
+.chat-layout {
+  display: flex;
+  width: 100%;
+  max-width: 1100px;
+  height: 85vh;
+  background: white;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 260px;
+  background: #fff0f6;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar h3 {
+  margin: 0 0 10px;
+  color: #4c1d95;
+}
+.sidebar {
+  width: 260px;
+  background: #fff0f6;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+
+  /* 🔥 GARIS PEMBATAS */
+border-right: 1px solid #e5e7eb;
+}
+
+.new-chat {
+  padding: 10px;
+  border-radius: 12px;
+  border: none;
+  background: #ec4899;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+.new-chat:hover { opacity: 0.9; }
+
+#chatList {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.chat-item {
+  padding: 10px;
+  border-radius: 10px;
+  background: white;
+  margin-bottom: 8px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.chat-item.active {
+  background: #fdecef;
+  border: 2px solid #ec4899;
+}
+
+/* MAIN CHAT */
+.chat-main {
+  flex: 1;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+}
+/* ===============================
+   LAYOUT GEMINI STYLE (FIX)
+================================ */
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: linear-gradient(
+    135deg,
+    #f0f6ff 0%,
+    #fdecef 40%,
+    #f7f2ff 100%
+  );
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+
+/* CONTAINER UTAMA */
+.app-container {
+  width: 1100px;
+  height: 90vh;
+  background: white;
+  border-radius: 24px;
+  display: flex;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+.app-container {
+  width: 1100px;
+  height: 90vh;
+  background: white;
+  border-radius: 24px;
+  display: flex;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+
+  /* 🔥 FRAME BORDER */
+  border: 2px solid #ec4899;
+
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 260px;
+  background: #fff0f6;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-header {
+  font-size: 16px;
+  font-weight: bold;
+  color: #4c1d95;
+  margin-bottom: 12px;
+}
+
+.new-chat {
+  padding: 10px;
+  border-radius: 12px;
+  border: none;
+  background: #ec4899;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+.new-chat:hover {
+  opacity: 0.9;
+}
+
+/* LIST CHAT */
+.chat-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.chat-item {
+  padding: 10px;
+  border-radius: 10px;
+  background: white;
+  margin-bottom: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.chat-item:hover {
+  background: #fdecef;
+}
+
+.chat-item.active {
+  background: #fdecef;
+  border: 2px solid #ec4899;
+}
+
+/* MAIN CHAT */
+.chat-main {
+  flex: 1;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* TOP BAR */
+.top-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.top-bar button {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 2px solid #ec4899;
+  background: transparent;
+  color: #ec4899;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.top-bar button:hover {
+  background: #ec4899;
+  color: white;
+}
+
+/* TITLE */
+.title {
+  text-align: center;
+  color: #4c1d95;
+  margin: 6px 0 12px;
+}
+
+/* CHAT AREA */
+.chat-area {
+  flex: 1;
+  background: #fff0f6;
+  border-radius: 16px;
+  padding: 12px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* INPUT */
+.chat-input {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.chat-input input {
+  flex: 1;
+  padding: 14px;
+  border-radius: 999px;
+  border: none;
+  background: #eaf2ff;
+}
+
+.chat-input button {
+  padding: 14px 22px;
+  border-radius: 999px;
+  border: none;
+  background: #ec4899;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.chat-input button:hover {
+  opacity: 0.9;
+}
+/* ===== GARIS PEMBATAS SIDEBAR (FORCE) ===== */
+.chat-main {
+  border-left: 3px solid #ec4899 !important;
+}
+/* ===============================
+   CHAT BUBBLE (FINAL)
+================================ */
+
+.bubble {
+  padding: 12px 16px;
+  border-radius: 16px;
+  line-height: 1.6;          
+  font-size: 14px;
+  white-space: pre-wrap;    
+  word-break: break-word;   
+  max-width: 100%;
+}
+
+/* USER */
+.bubble.user {
+  align-self: flex-end;
+  background: #ec4899;
+  color: white;
+  border-bottom-right-radius: 4px;
+}
+
+/* AI */
+.bubble.ai {
+  align-self: flex-start;
+  background: #e5e7eb;
+  color: #111827;
+  border-bottom-left-radius: 4px;
+}
+/* ===============================
+   CHAT BUBBLE (FIX FINAL)
+================================ */
+
+
+/* USER */
+.chat-area .bubble.user {
+  background-color: #ec4899;
+  color: #ffffff;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+/* AI (PENTING!) */
+.chat-area .bubble.assistant {
+  background-color: #e5e7eb;
+  color: #111827;
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+.sidebar, .top-bar, .chat-input {
+  position: relative;
+  z-index: 10;
+}
+/* ===============================
+   PAGE TRANSITION
+================================ */
+
+.page {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.fade-out {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+
+/* Admin Persona masuk */
+.fade-in {
+  animation: fadeSlideIn 0.5s ease;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* ===============================
+   CHAT PAGE ENTER TRANSITION
+================================ */
+
+.chat-enter {
+  animation: chatIn 0.45s ease;
+}
+
+@keyframes chatIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+body.fade-out {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.chat-input textarea {
+  flex: 1;
+  height: 48px;                
+  padding: 14px 18px;
+  border-radius: 999px;
+  border: none;
+  background: #eaf2ff;
+  resize: none;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  overflow-y: hidden;         
+}
+/* ===== HOME ENGLISH HERO ===== */
+
+.home-frame {
+  width: 100%;
+  max-width: 1200px;
+  height: 80vh;
+  background: white;
+  border-radius: 28px;
+  display: flex;
+  gap: 40px;
+  padding: 48px;
+  box-shadow: 0 30px 60px rgba(79,70,229,0.15);
+}
+
+.hero-left {
+  flex: 1;
+}
+
+.hero-left h1 {
+  font-size: 46px;
+  line-height: 1.1;
+  margin: 0;
+  color: #1e1b4b;
+}
+
+.hero-left h1 span {
+  color: #6366f1;
+}
+
+.hero-left p {
+  margin: 20px 0 28px;
+  color: #475569;
+  font-size: 16px;
+  max-width: 520px;
+}
+
+.hero-btn {
+  display: inline-block;
+  padding: 16px 34px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #6366f1, #ec4899);
+  color: white;
+  font-weight: bold;
+  text-decoration: none;
+  box-shadow: 0 12px 28px rgba(99,102,241,0.4);
+}
+
+.hero-features {
+  margin-top: 30px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.hero-features div {
+  padding: 10px 16px;
+  background: #f1f5ff;
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+/* Right mock chat */
+.hero-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mock-chat {
+  width: 100%;
+  max-width: 380px;
+  background: #f8fafc;
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: inset 0 0 0 1px #e5e7eb;
+}
+
+.mock-chat .bubble {
+  font-size: 13px;
+}
+/* ===== FLOATING ENGLISH ICONS ===== */
+.floating-icons {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.float {
+  position: absolute;
+  font-size: 22px;
+  opacity: 0.25;
+  animation: floatUp linear infinite;
+}
+
+.i1 { left: 10%; animation-duration: 18s; }
+.i2 { left: 22%; animation-duration: 24s; }
+.i3 { left: 38%; animation-duration: 20s; }
+.i4 { left: 55%; animation-duration: 26s; }
+.i5 { left: 70%; animation-duration: 22s; }
+.i6 { left: 85%; animation-duration: 28s; }
+
+@keyframes floatUp {
+  from {
+    bottom: -10%;
+    transform: translateX(0) scale(1);
+  }
+  to {
+    bottom: 110%;
+    transform: translateX(-30px) scale(1.2);
+  }
+}
+.hero-left h1 .highlight {
+  position: relative;
+  color: #1e1b4b;
+  font-weight: 700;
+}
+
+.hero-left h1 .highlight::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -6px;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6366f1, #ec4899);
+  animation: underlineMove 3s ease infinite;
+}
+
+@keyframes underlineMove {
+  0% { transform: scaleX(0.3); opacity: 0.5; }
+  50% { transform: scaleX(1); opacity: 1; }
+  100% { transform: scaleX(0.3); opacity: 0.5; }
+}
+/* ===== LOGIN PAGE ===== */
+
+/* ===== LOGIN PAGE ===== */
+.login-frame {
+  max-width: 420px;
+  margin: 80px auto;
+  background: white;
+  padding: 36px;
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(99,102,241,0.2);
+  text-align: center;
+}
+
+.login-frame h2 {
+  margin-bottom: 6px;
+  color: #1e1b4b;
+}
+
+.login-frame .sub {
+  font-size: 14px;
+  color: #64748b;
+  margin-bottom: 20px;
+}
+
+.login-frame input {
+  width: 100%;
+  padding: 14px;
+  border-radius: 999px;
+  border: none;
+  background: #eef2ff;
+  margin-bottom: 14px;
+}
+
+/* ===== CHAT ENGLISH THEME ===== */
+
+.learning-hint {
+  font-size: 12px;
+  color: #6366f1;
+  margin: 6px 0 10px;
+  text-align: center;
+}
+
+/* Bubble AI lebih soft */
+.bubble.assistant {
+  background: #eef2f7;
+  color: #111;
+}
+
+/* Bubble user tetap kontras */
+.bubble.user {
+  background: linear-gradient(135deg, #6366f1, #ec4899);
+  color: white;
+}
+/* ===== LOGIN ENTER TRANSITION ===== */
+.login-frame {
+  animation: loginIn 0.4s ease;
+}
+
+@keyframes loginIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+/* ===== AI TYPING / LOADING ===== */
+.bubble.loading {
+  background: #eef2ff;
+  color: #1e293b;
+  font-style: italic;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  background: #6366f1;
+  border-radius: 50%;
+  animation: blink 1.4s infinite both;
+}
+
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes blink {
+  0% { opacity: 0.2; }
+  20% { opacity: 1; }
+  100% { opacity: 0.2; }
+}
+.chat-title {
+  color: #6d28d9;
+}
+/* ===== FIX LOGIN CLICK ===== */
+.login-frame {
+  position: relative;
+  z-index: 9999;
+}
+
+button,
+.btn-main {
+  pointer-events: auto;
+  cursor: pointer;
+}
+body.login-page .floating-icons {
+  display: none;
+}
+/* ===== CHAT LIST ITEM ===== */
+.chat-item {
+  background: white;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+}
+
+.chat-item:hover {
+  background: #fdecef;
+}
+
+/* Judul chat */
+.chat-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4c1d95;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+/* Tombol hapus */
+.chat-delete {
+  font-size: 14px;
+  color: #9ca3af;
+  width: fit-content;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.chat-delete:hover {
+  color: #ef4444;
+}
+.chat-item.active {
+  border: 2px solid #ec4899;
+  background: #fff0f6;
+}
+/* Container item */
+.chat-item {
+  margin-bottom: 14px;
+}
+
+/* Bubble judul chat */
+.chat-bubble {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 12px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4c1d95;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+  transition: background 0.2s ease;
+}
+
+.chat-bubble:hover {
+  background: #db9ca7;
+}
+
+/* Area aksi (bukan bubble) */
+.chat-actions {
+  margin-top: 6px;
+  padding-left: 12px;
+}
+
+/* Ikon hapus */
+.chat-delete {
+  font-size: 12px;
+  color: #9ca3af;
+  cursor: pointer;
+  user-select: none;
+}
+
+.chat-delete:hover {
+  color: #ef4444;
+}
+/* ================= CHAT LAYOUT FINAL ================= */
+
+#chat {
+  display: flex;
+  flex-direction: column;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+/* satu pesan */
+.msg {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 16px;
+  max-width: 60%;   /* 🔥 lebih ramping & profesional */
+}
+
+/* posisi */
+.msg.user {
+  align-self: flex-end;
+  text-align: right;
+}
+
+.msg.assistant {
+  align-self: flex-start;
+  text-align: left;
+}
+
+
+.bubble.user {
+  background: linear-gradient(135deg, #7b61ff, #ff5ca8);
+  color: #fff;
+  border-bottom-right-radius: 6px;
+}
+
+.bubble.assistant {
+  background: #e5e7eb;
+  color: #111;
+  border-bottom-left-radius: 6px;
+}
+
+/* JAM DI BAWAH */
+.bubble-time {
+  font-size: 10px;
+  color: #9ca3af;
+  margin-top: 4px;
+}
+.msg.user .bubble {
+  min-width: fit-content;
+  max-width: 60%;
+}

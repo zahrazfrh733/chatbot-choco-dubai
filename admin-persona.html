@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Persona AI</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+
+<body>
+
+<!-- PAGE WRAPPER (UNTUK TRANSISI) -->
+<div class="page">
+
+  <!-- CARD UTAMA -->
+  <div class="card admin-card chat-enter">
+
+    <div class="admin-header">
+      <div class="admin-icon">🎀</div>
+      <h2>Persona AI</h2>
+      <p>Atur karakter dan batas jawaban AI</p>
+    </div>
+
+    <!-- SYSTEM PERSONA -->
+    <div class="form-group">
+      <label>System Persona</label>
+      <textarea
+        id="persona"
+        placeholder="Contoh: Kamu adalah asisten AI pembelajaran Bahasa Inggris..."
+      ></textarea>
+    </div>
+
+    <!-- GAYA JAWABAN -->
+    <div class="form-group">
+      <label>Gaya Jawaban</label>
+      <select id="style">
+        <option value="Formal">Formal</option>
+        <option value="Santai">Santai</option>
+      </select>
+    </div>
+
+    <!-- TEMPERATURE -->
+    <div class="form-group">
+      <label>
+        Tingkat Kreativitas
+        <span id="tempVal">0.7</span>
+      </label>
+      <input
+        type="range"
+        id="temperature"
+        min="0"
+        max="1"
+        step="0.1"
+        value="0.7"
+        oninput="tempVal.innerText=this.value"
+      >
+    </div>
+
+    <!-- MAX TOKEN -->
+    <div class="form-group">
+      <label>Batas Panjang Jawaban (Token)</label>
+      <input type="number" id="max_tokens" value="300">
+    </div>
+
+    <!-- SIMPAN -->
+    <button class="btn-main admin-btn" onclick="savePersona()">
+      💾 Simpan Persona
+    </button>
+
+    <!-- BACK -->
+    <a href="#" class="back-link" onclick="backToChat()">
+      ← Kembali ke Chat
+    </a>
+
+  </div>
+</div>
+
+<!-- ================= SCRIPT ================= -->
+
+<script src="guard.js"></script>
+<script>
+/* 🔐 PROTEKSI ADMIN */
+requireAdmin();
+
+/* 🔄 LOAD PERSONA SAAT HALAMAN DIBUKA */
+fetch("/api/get-persona")
+  .then(r => r.json())
+  .then(res => {
+    if (!res.ok) return;
+
+    const d = res.data;
+    document.getElementById("persona").value = d.persona || "";
+    document.getElementById("temperature").value = d.temperature || 0.7;
+    document.getElementById("max_tokens").value = d.max_tokens || 300;
+    tempVal.innerText = d.temperature || 0.7;
+  });
+
+/* 💾 SIMPAN PERSONA */
+function savePersona() {
+  const payload = {
+    system_prompt: document.getElementById("persona").value,
+    style: document.getElementById("style").value,
+    temperature: document.getElementById("temperature").value,
+    max_tokens: document.getElementById("max_tokens").value
+  };
+
+  fetch("/api/save-persona", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payload)
+  })
+  .then(r => r.json())
+  .then(res => {
+    alert(res.ok ? "✅ Persona berhasil disimpan" : "❌ Gagal menyimpan persona");
+  })
+  .catch(() => alert("❌ Server tidak merespons"));
+}
+
+/* ↩️ TRANSISI BALIK KE CHAT */
+function backToChat() {
+  const page = document.querySelector(".page");
+  page.classList.add("fade-out");
+
+  setTimeout(() => {
+    window.location.href = "chat.html";
+  }, 250);
+}
+
+</script>
+
+</body>
+</html>

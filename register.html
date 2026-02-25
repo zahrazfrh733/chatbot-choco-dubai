@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="center">
+
+  <div class="card login-card">
+    <h2 class="login-title">Daftar ✨</h2>
+
+    <input id="name" placeholder="Nama">
+    <input id="email" type="email" placeholder="Email">
+    <input id="pass" type="password" placeholder="Password">
+
+    <button class="btn-main" onclick="register()">Buat Akun</button>
+    <a href="login.html" class="link">Sudah punya akun? Login</a>
+  </div>
+
+<script>
+function register() {
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("pass").value.trim();
+
+  if (!name || !email || !password) return alert("Semua field wajib diisi");
+
+  fetch("/api/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name, email, password })
+  })
+  .then(r => r.json())
+  .then(res => {
+    if (!res.ok) return alert(res.error || "Gagal daftar");
+    alert("Berhasil daftar! Silakan login.");
+    window.location.href = "login.html";
+  })
+  .catch(() => alert("Server tidak merespons"));
+}
+
+document.addEventListener("keydown", e => {
+  if (e.key === "Enter") register();
+});
+</script>
+
+</body>
+</html>

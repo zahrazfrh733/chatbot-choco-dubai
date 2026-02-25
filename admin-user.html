@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - User</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body class="center">
+
+<div class="card" style="width:720px">
+  <h2>👩‍🎓 Manajemen User</h2>
+  <p style="color:#6b21a8;font-size:14px">Daftar user dari database.</p>
+
+  <table style="width:100%;margin-top:20px;border-collapse:collapse">
+    <thead>
+      <tr style="text-align:left;color:#4c1d95">
+        <th>Nama</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody id="userList"></tbody>
+  </table>
+
+  <br>
+  <a href="chat.html" class="btn-soft">⬅ Kembali</a>
+</div>
+
+<script>
+function ensureAdmin() {
+  const role = localStorage.getItem("role");
+  const email = localStorage.getItem("email");
+  if (!email) return (window.location.href = "login.html");
+  if (role !== "Admin") {
+    alert("Halaman ini hanya untuk Admin");
+    window.location.href = "chat.html";
+  }
+}
+ensureAdmin();
+
+fetch("/api/admin/users")
+  .then(r=>r.json())
+  .then(res=>{
+    if(!res.ok) return alert(res.error || "Gagal ambil data user");
+    const list = document.getElementById("userList");
+    list.innerHTML = "";
+    res.data.forEach(u=>{
+      const tr = document.createElement("tr");
+      tr.innerHTML = `
+        <td>${(u.name || "").toString()}</td>
+        <td>${u.email}</td>
+        <td>${u.role}</td>
+        <td>${u.active ? "Aktif" : "Nonaktif"}</td>
+      `;
+      list.appendChild(tr);
+    })
+  })
+  .catch(()=>alert("Server tidak merespons"));
+</script>
+
+<script src="guard.js"></script>
+<script>
+  requireAdmin();
+</script>
+
+</body>
+</html>
